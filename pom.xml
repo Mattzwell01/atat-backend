@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Parent: coordina los microservicios del proyecto ATAT -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.atat</groupId>
+	<artifactId>atat-backend</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<name>ATAT Backend</name>
+	<description>Microservicios backend del sistema de alerta temprana de altas temperaturas</description>
+
+	<modules>
+		<module>servicio-monitoreo</module>
+		<module>servicio-identidad</module>
+		<module>api-gateway</module>
+	</modules>
+
+	<properties>
+		<java.version>21</java.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<auth0.jwt.version>4.4.0</auth0.jwt.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.auth0</groupId>
+				<artifactId>java-jwt</artifactId>
+				<version>${auth0.jwt.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+</project>
